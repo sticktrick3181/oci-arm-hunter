@@ -1,0 +1,17 @@
+# Secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+[DEFAULT]
+
+# Runtime / cache
+vendor/
+oci_cache.json
+oci.log
+too_many_requests_waiter.txt
+
+# OS junk
+.DS_Store
+Thumbs.db

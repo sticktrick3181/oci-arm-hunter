@@ -1,0 +1,13 @@
+[Unit]
+Description=Run the anti-idle heartbeat every 10 minutes
+
+[Timer]
+# First run shortly after boot, then every 10 minutes.
+OnBootSec=2min
+OnUnitActiveSec=10min
+# If the machine was off when a run was due, run once on next boot.
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

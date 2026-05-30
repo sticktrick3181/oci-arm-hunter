@@ -1,0 +1,14 @@
+[Unit]
+Description=Lightweight anti-idle heartbeat (keeps Oracle Always-Free VM from being reclaimed)
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/keepalive.sh
+
+# Lowest possible priority so real workloads always win:
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+# Hard ceiling: never use more than ~25% of ONE core, even during the burst.
+CPUQuota=25%
